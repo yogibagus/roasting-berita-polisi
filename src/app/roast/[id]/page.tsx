@@ -153,7 +153,7 @@ export default async function RoastPage({ params }: RoastPageProps) {
         </div>
       </main>
     );
-  } catch (error) {
+  } catch {
     return (
       <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
         <div className="text-center">

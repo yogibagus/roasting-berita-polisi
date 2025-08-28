@@ -27,7 +27,7 @@ export default async function Home() {
                 🔥 Gunakan App ini dengan bijak!
               </p>
               <p className="text-muted text-xs sm:text-sm">
-                Klik tombol "Generate Roasting" untuk meroasting berita.
+                Klik tombol &quot;Generate Roasting&quot; untuk meroasting berita.
               </p>
             </div>
             
@@ -41,7 +41,7 @@ export default async function Home() {
         </div>
       </main>
     );
-  } catch (error) {
+  } catch {
     return (
       <main className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
