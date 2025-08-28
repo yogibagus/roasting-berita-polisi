@@ -70,10 +70,18 @@ src/
    ```bash
    npm install
    ```
-3. (Opsional) Buat file `.env.local` untuk API key Gemini:
+3. **Setup Environment Variables** - Buat file `.env.local` untuk API key Gemini:
    ```bash
+   # Gemini AI API Key (Required)
    GEMINI_API_KEY=your_gemini_api_key_here
+   
+   # Next.js Environment Variables (Optional)
+   NEXT_PUBLIC_APP_NAME="Roasting Berita Polisi"
+   NEXT_PUBLIC_APP_DESCRIPTION="Roasting berita terkini seputar kepolisian Indonesia"
    ```
+   
+   **⚠️ Important**: Jangan lupa untuk menambahkan `.env.local` ke `.gitignore` agar API key tidak ter-commit ke repository!
+   
 4. Jalankan development server:
    ```bash
    npm run dev

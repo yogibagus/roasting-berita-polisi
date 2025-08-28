@@ -8,7 +8,11 @@ dan proyek ini mengikuti [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased]
 
 ### Added
-- Fitur baru yang sedang dalam development
+- Environment variables configuration untuk API keys
+- Secure API key management dengan `.env.local`
+- Setup guide documentation (`SETUP.md`)
+- Troubleshooting instructions untuk environment setup
+- API key validation di Gemini service
 
 ### Changed
 - Perubahan pada fitur yang ada
