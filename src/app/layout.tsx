@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { RoastProvider } from "@/contexts/RoastContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { Footer } from "@/components/Footer";
+import { Analytics } from '@vercel/analytics/react';
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -34,6 +35,7 @@ export default function RootLayout({
           <RoastProvider>
             {children}
             <Footer />
+            <Analytics />
           </RoastProvider>
         </ThemeProvider>
       </body>

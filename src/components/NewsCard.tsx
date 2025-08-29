@@ -15,12 +15,13 @@ export function NewsCard({ news, index }: NewsCardProps) {
       month: 'long',
       day: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
+      timeZone: 'Asia/Jakarta'
     });
   };
 
   return (
-    <Card className="overflow-hidden hover:shadow-lg dark:hover:shadow-gray-800/30 transition-all duration-300 bg-card border border-border hover:border-red-300 hover:shadow-red-200 dark:hover:shadow-red-800/30 p-0">
+    <Card className="overflow-hidden hover:shadow-lg transition-all duration-300 bg-card border border-border hover:border-red-300 hover:shadow-red-200 dark:hover:shadow-red-800/30 p-0">
       <div className="relative h-40 sm:h-48 w-full">
         <Image
           src={news.image.large}

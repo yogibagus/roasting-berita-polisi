@@ -23,6 +23,7 @@ Buat roasting yang:
 4. Mengkritik polisi dengan humor
 5. Maksimal 2-3 kalimat
 6. Gunakan emoji yang sesuai
+7. Pastikan selalu respect kepada korban dan pihak yang terkena dampak dari kasus ini
 
 Contoh tone: "Wah polisi lagi-lagi nih, kayaknya udah jadi hobi ya bikin masalah 😅 Padahal tugasnya kan ngayomi rakyat, bukan bikin rakyat tambah stress 🚔"`;
 

@@ -1,10 +1,14 @@
+export const dynamic = "force-dynamic";
+
 import { fetchPoliceNews } from "@/lib/api";
 import { generateRoastingHeadline } from "@/lib/gemini";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RoastStopper } from "@/components/RoastStopper";
+import { RoastStopper } from "@/components/RoastStopper"; // Import RoastStopper
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
+import { isRateLimited, RATE_LIMIT } from "@/lib/rateLimit";
 
 interface RoastPageProps {
   params: {
@@ -15,23 +19,57 @@ interface RoastPageProps {
 export default async function RoastPage({ params }: RoastPageProps) {
   try {
     const newsData = await fetchPoliceNews();
-    const awaitedParams = await params;
+    const awaitedParams = await params; // Await params
     const newsIndex = parseInt(awaitedParams.id);
     const news = newsData.data[newsIndex];
 
     if (!news) {
-          return (
-      <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <div className="text-center">
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">
-            Berita Tidak Ditemukan
-          </h1>
-          <Link href="/">
-            <Button className="text-xs sm:text-sm py-1.5 sm:py-2 px-2 sm:px-4">Kembali ke Beranda</Button>
-          </Link>
-        </div>
-      </main>
-    );
+      return (
+        <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+          <div className="text-center">
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">
+              Berita Tidak Ditemukan
+            </h1>
+            <Link href="/">
+              <Button className="text-xs sm:text-sm py-1.5 sm:py-2 px-2 sm:px-4">Kembali ke Beranda</Button>
+            </Link>
+          </div>
+        </main>
+      );
+    }
+
+    // Rate limit by IP (10 req/hour)
+    const hdrs = await headers();
+    const ip = (hdrs.get("x-forwarded-for")?.split(",")[0].trim() || hdrs.get("x-real-ip") || "unknown") as string;
+    const rl = isRateLimited(ip);
+    if (rl.limited) {
+      return (
+        <main className="min-h-screen bg-background">
+          <RoastStopper />
+          <div className="container mx-auto px-4 py-6">
+            <div className="max-w-xl mx-auto">
+              <Card className="bg-card border border-border shadow-subtle">
+                <CardHeader>
+                  <CardTitle className="text-accent">Terlalu Banyak Permintaan</CardTitle>
+                  <CardDescription className="text-muted">
+                    Batas {RATE_LIMIT.limit} request per jam per IP tercapai.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">
+                    Coba lagi beberapa menit lagi. Sisa waktu perkiraan: {Math.ceil(rl.resetMs / 60000)} menit.
+                  </p>
+                  <div className="mt-4">
+                    <Link href="/">
+                      <Button variant="outline" className="text-xs sm:text-sm py-2 sm:py-3 px-3 sm:px-6">Kembali ke Beranda</Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </main>
+      );
     }
 
     // Generate roasting headline
@@ -43,7 +81,8 @@ export default async function RoastPage({ params }: RoastPageProps) {
         month: 'long',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        timeZone: 'Asia/Jakarta'
       });
     };
 
@@ -147,8 +186,6 @@ export default async function RoastPage({ params }: RoastPageProps) {
                 </div>
               </CardContent>
             </Card>
-            
-
           </div>
         </div>
       </main>
